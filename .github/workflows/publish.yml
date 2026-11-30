@@ -202,7 +202,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [ubuntu:24.04, debian:13, almalinux:9, almalinux:10]
+        # Debian 13 isn't here: its git is 2.47 and Git Revenge 1.2 needs 2.50 (GitRevenge
+        # ADR-0010, amended in #1001).
+        image: [ubuntu:24.04, almalinux:9, almalinux:10]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
