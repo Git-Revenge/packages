@@ -11,6 +11,10 @@ if command -v apt-get >/dev/null; then
   export DEBIAN_FRONTEND=noninteractive
   apt-get update -qq
   apt-get install -y -qq curl ca-certificates >/dev/null
+  # Git Revenge 1.2 needs git 2.50 and Ubuntu 24.04 ships 2.43: the README has people add the
+  # Git maintainers' PPA first, and so does this.
+  apt-get install -y -qq software-properties-common >/dev/null
+  add-apt-repository -y ppa:git-core/ppa
   install -d -m 0755 /etc/apt/keyrings
   curl -fsSLo /etc/apt/keyrings/gitrevenge.asc "$base/gitrevenge.asc"
   cat > /etc/apt/sources.list.d/gitrevenge.sources <<EOF

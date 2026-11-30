@@ -88,7 +88,7 @@
   <div class="eyebrow">apt &amp; dnf, signed</div>
   <h1>Git <em>Revenge</em> packages</h1>
   <p class="lede">Repositories for <a href="https://gitrevenge.com/">Git Revenge</a>, the fast, local-only desktop git client. Add one once, and it updates with the rest of your system.</p>
-  <ul class="facts"><li>Ubuntu 24.04+</li><li>Debian 13+</li><li>RHEL 9 &amp; 10</li><li>x86-64</li></ul>
+  <ul class="facts"><li>Ubuntu 24.04+</li><li>RHEL 9 &amp; 10</li><li>x86-64</li></ul>
 </header>
 
 <main>
@@ -97,8 +97,9 @@
   <div class="grid">
     <section class="card">
       <h3>Ubuntu and Debian</h3>
-      <p>Ubuntu 24.04 or Debian 13, or newer.</p>
-      <div class="code"><button class="copy" type="button">Copy</button><pre>sudo install -d -m 0755 /etc/apt/keyrings
+      <p>Ubuntu 24.04 or newer. Git Revenge 1.2 needs git 2.50, newer than Ubuntu 24.04's, so add the Git maintainers' PPA first. Debian 13's git is too old, so Debian needs its next release.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre>sudo add-apt-repository ppa:git-core/ppa
+sudo install -d -m 0755 /etc/apt/keyrings
 sudo curl -fsSLo /etc/apt/keyrings/gitrevenge.asc \
   https://packages.gitrevenge.com/gitrevenge.asc
 sudo tee /etc/apt/sources.list.d/gitrevenge.sources &gt;/dev/null &lt;&lt;'EOF'

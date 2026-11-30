@@ -3,7 +3,16 @@
 Signed apt and dnf repositories for [Git Revenge](https://gitrevenge.com/), served at
 <https://packages.gitrevenge.com>.
 
-## Ubuntu 24.04+ and Debian 13+ (apt)
+## Ubuntu 24.04+ (apt)
+
+Git Revenge 1.2 and later need git 2.50 or newer. Ubuntu 24.04 ships 2.43, so add the Git
+maintainers' PPA first:
+
+```sh
+sudo add-apt-repository ppa:git-core/ppa
+```
+
+Then:
 
 ```sh
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -35,6 +44,9 @@ dnf asks you to accept the key the first time. Check that its fingerprint is
 
 Upgrades then come with `apt upgrade` or `dnf upgrade`.
 
+Debian 13 ships git 2.47 and no newer git is packaged for it, so Git Revenge 1.2 and later need
+Debian's next release. The repository still holds 1.1.0, which Debian 13 can install.
+
 ## How it works
 
 The repositories follow the stable releases of
@@ -42,7 +54,7 @@ The repositories follow the stable releases of
 newest three. Release candidates are not published here. The `Publish` workflow checks for
 a new release every six hours. It downloads the `.deb` and `.rpm` assets, checks them against
 the sha256 digests GitHub recorded, signs the RPMs and the repository metadata, installs
-from the result on Ubuntu 24.04, Debian 13, AlmaLinux 9 and AlmaLinux 10, and only then
+from the result on Ubuntu 24.04 (with the Git PPA), AlmaLinux 9 and AlmaLinux 10, and only then
 deploys to GitHub Pages. No package files are committed to this repository.
 
 The signing key's private half is the `GPG_PRIVATE_KEY` Actions secret. Its public half is
