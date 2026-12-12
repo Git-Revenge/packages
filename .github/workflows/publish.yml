@@ -50,6 +50,16 @@ jobs:
             | {tag: .tag_name, assets: [.assets[]
                 | select(.name | test(\"-(linux-amd64[.]deb|el9[.]x86_64[.]rpm|el10[.]x86_64[.]rpm)$\"))
                 | {name, url: .browser_download_url, digest}]}][:$KEEP]" > releases.json
+          # Git Revenge 1.3.0 and later have no RHEL 9 package: Wails 3 needs WebKitGTK 4.1, and
+          # RHEL 9 only has 4.0. Its repository keeps the newest releases that had one, so RHEL 9
+          # stays on 1.2.x instead of emptying once those age out of the list above.
+          gh api "repos/$SOURCE_REPO/releases?per_page=100" --jq "[.[]
+            | select(.draft | not) | select(.prerelease | not)
+            | select(any(.assets[]; .name | endswith(\"-el9.x86_64.rpm\")))
+            | {tag: .tag_name, assets: [.assets[]
+                | select(.name | test(\"-el9[.]x86_64[.]rpm$\"))
+                | {name, url: .browser_download_url, digest}]}][:$KEEP]" > el9.json
+          echo "RHEL 9: $(jq -r '.[].tag' el9.json | sort -V | paste -sd' ')"
           versions=$(jq -r '.[].tag' releases.json | sort -V | paste -sd' ')
           if [ -z "$versions" ]; then echo "::error::No stable release has Linux packages"; exit 1; fi
           echo "Releases: $versions"
@@ -64,7 +74,9 @@ jobs:
         if: steps.pick.outputs.build == 'true'
         with:
           name: releases
-          path: releases.json
+          path: |
+            releases.json
+            el9.json
 
   apt:
     name: Build apt repository
@@ -127,9 +139,8 @@ jobs:
           name: releases
       - name: Download and verify packages
         run: |
-          for el in el9 el10; do
-            bash scripts/fetch.sh releases.json "-$el[.]x86_64[.]rpm\$" "site/rpm/$el/x86_64"
-          done
+          bash scripts/fetch.sh el9.json "-el9[.]x86_64[.]rpm\$" site/rpm/el9/x86_64
+          bash scripts/fetch.sh releases.json "-el10[.]x86_64[.]rpm\$" site/rpm/el10/x86_64
       - name: Import the signing key
         if: github.event_name != 'pull_request'
         env:
