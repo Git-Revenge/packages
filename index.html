@@ -88,7 +88,7 @@
   <div class="eyebrow">apt &amp; dnf, signed</div>
   <h1>Git <em>Revenge</em> packages</h1>
   <p class="lede">Repositories for <a href="https://gitrevenge.com/">Git Revenge</a>, the fast, local-only desktop git client. Add one once, and it updates with the rest of your system.</p>
-  <ul class="facts"><li>Ubuntu 24.04+</li><li>RHEL 9 &amp; 10</li><li>x86-64</li></ul>
+  <ul class="facts"><li>Ubuntu 24.04+</li><li>RHEL 10</li><li>x86-64</li></ul>
 </header>
 
 <main>
@@ -114,7 +114,7 @@ sudo apt update &amp;&amp; sudo apt install gitrevenge</pre></div>
     </section>
     <section class="card">
       <h3>RHEL, AlmaLinux and Rocky Linux</h3>
-      <p>Versions 9 and 10. On 10, turn on EPEL first: <code>sudo dnf install epel-release</code>, or on RHEL, the steps in the <a href="https://gitrevenge.com/docs/guide/install#rhel-10" style="color:#e24a8a">install guide</a>.</p>
+      <p>Version 10, and 9 for Git Revenge 1.2.x, the last release RHEL 9 can run. On 10, turn on EPEL first: <code>sudo dnf install epel-release</code>, or on RHEL, the steps in the <a href="https://gitrevenge.com/docs/guide/install#rhel-10" style="color:#e24a8a">install guide</a>.</p>
       <div class="code"><button class="copy" type="button">Copy</button><pre>sudo curl -fsSLo /etc/yum.repos.d/gitrevenge.repo \
   "https://packages.gitrevenge.com/rpm/gitrevenge-el$(rpm -E %rhel).repo"
 sudo dnf install gitrevenge</pre></div>
